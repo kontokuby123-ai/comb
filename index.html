@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formularz Tort</title>
+  <link rel="manifest" href="manifest.json" />
+  <script src="app.js" defer></script>
+  <style>
+    body {
+      font-family: "Helvetica", sans-serif;
+      background-color: #ADD8E6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      font-size: 2rem;
+      font-family: 'Comic Sans MS', cursive; /* zamiast Hello Font – iPhone ma wbudowaną */
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      background: #87CEEB;
+      padding: 10px;
+    }
+    nav button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .tab {
+      display: none;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .tab.active { display: block; }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    button.primary {
+      background-color: #007BFF;
+      color: white;
+    }
+    button.danger {
+      background-color: #dc3545;
+      color: white;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+    img.logo {
+      display: block;
+      margin: 20px auto;
+      max-width: 200px;
+    }
+  </style>
+</head>
+<body>
+  <header>Formularz</header>
+  <nav>
+    <button onclick="showTab('form')">Formularz</button>
+    <button onclick="showTab('table')">Tabela</button>
+  </nav>
+
+  <!-- Zakładka formularza -->
+  <div id="form" class="tab active">
+    <div class="form-group">
+      <label>Imię i nazwisko</label>
+      <input type="text" id="klient" placeholder="">
+    </div>
+    <div class="form-group">
+      <label>Dzień</label>
+      <select id="dzien">
+        <option value="">(brak)</option>
+        <option>Poniedziałek</option>
+        <option>Wtorek</option>
+        <option>Środa</option>
+        <option>Czwartek</option>
+        <option>Piątek</option>
+        <option>Sobota</option>
+        <option>Niedziela</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Osoby/sztuki</label>
+      <input type="text" id="ilosc" placeholder="">
+    </div>
+    <div class="form-group">
+      <label>Smak</label>
+      <input list="smaki" id="smak" placeholder="">
+      <datalist id="smaki">
+        <option value="malina-mango">
+        <option value="malina-limonka">
+      </datalist>
+    </div>
+    <div class="form-group">
+      <label>Uwagi</label>
+      <textarea id="uwagi" rows="2" placeholder=""></textarea>
+    </div>
+    <div class="form-group">
+      <label>Napis na torcie</label>
+      <input type="text" id="napis" placeholder="">
+    </div>
+    <div class="form-group">
+      <label>Zaliczka</label>
+      <input type="text" id="zaliczka" placeholder="">
+    </div>
+    <div class="form-group">
+      <label>Cena</label>
+      <input type="text" id="cena" placeholder="">
+    </div>
+    <div class="button-row">
+      <button class="primary" onclick="zapisz()">Wyślij</button>
+    </div>
+    <img class="logo" src="logo.png" alt="Logo">
+  </div>
+
+  <!-- Zakładka tabeli -->
+  <div id="table" class="tab">
+    <div class="button-row">
+      <button onclick="eksportuj()">Eksportuj</button>
+      <button class="danger" onclick="wyczysc()">Wyczyść</button>
+    </div>
+    <table id="tabela"></table>
+  </div>
+</body>
+</html>
